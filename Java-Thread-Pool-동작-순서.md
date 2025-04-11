@@ -1,4 +1,4 @@
-### Java Thread Pool 동작 순서
+
 
 <img width="1000" alt="Screenshot 2025-04-11 at 11 45 47 AM" src="https://github.com/user-attachments/assets/e8212db3-65d8-4335-9ae3-a8fa6fc94912" />
 
