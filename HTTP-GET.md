@@ -48,22 +48,42 @@ Range: bytes=0-499
 - If-Modified-Since, If-None-Match 등 조건부 헤더와 함께 사용될 수 있습니다. 
 - 조건이 충족되지 않으면 서버는 304 Not Modified로 응답하여 불필요한 데이터 전송을 줄일 수 있습니다
 
+<br>
 
+## HTTP GET에서 parameter를 어떻게 전달하고 처리할까?
+HTTP GET 요청에서 필요값을 서버에 전달할 때는 URL 뒤에 `Query String`을 붙여 전달합니다.
 
+### Query String
+- Query String은 URL에서 `?` 뒤에 오는 전체 문자열을 말합니다.
 
+```
+https://example.com/search?q=apple&type=fruit
+```
 
+### Query parameter
+- Query String을 구성하는 각각의 Key=Value 쌍을 말합니다.
+- `&` 문자열로 구분을 합니다.
 
+```
+q=apple&type=fruit
+```
 
+> 공식적으로는 RFC 3986(URI 표준)에서 쿼리 컴포넌트(query component)로 정의되어 있습니다.
 
+### percent-encoding
+- URL에서 특수 문자, 공백, 비ASCII 문자 등을 안전하게 표현하기 위해 사용하는 표준 방식입니다.
 
+**예약 문자 구분**
+- URL에는 특별한 의미를 가진 예약 문자들이 있습니다.
+- `/(경로 구분)`, `?(쿼리 스트링 시작)` `&(파라미터 구분)` `#(프래그먼트 표시)` 등의 예약 문자들이 있습니다.
+- `%`와 16진수 조합으로 바꿔서, 데이터와 URL 구조를 명확히 구분할 수 있게 해줍니다.
 
+**비ASCII 문자 및 바이너리 데이터 표현**
+- URL은 기본적으로 US-ASCII 문자 집합만 안전하게 사용할 수 있습니다.
+- 한글, 이모지, 특수 기호, 바이너리 데이터 등은 직접 쓸 수 없으므로, 퍼센트 인코딩으로 변환해 전송합니다.
 
-
-
-
-
-
-
+**데이터의 일관성, 안정성 보장**
+- 퍼센트 인코딩을 사용하면 모든 브라우저와 서버가 동일한 방식으로 URL을 해석할 수 있어, 데이터 손실이나 오해석을 방지할 수 있습니다.
 
 > **Reference**
 > - RFC 7231
