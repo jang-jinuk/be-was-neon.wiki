@@ -1,7 +1,6 @@
 > **Question**
 > - HTTP GET이란?
 > - HTTP GET에서 parameter를 어떻게 전달하고 처리할까?
-> - HTTP 클라이언트에서 전달받은 값은 서버에서 어떻게 처리할까?
 
 ## HTTP GET이란?
 HTTP 프로토콜 메소드 중 하나인 GET은 클라이언트가 서버에 특정 리소스를 표현을 요청할 때 사용된다.
